@@ -91,18 +91,21 @@ fun BlockerScreen(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Accessibility Required",
+                                text = if (!uiState.isUsageStatsGranted) "Usage Access Required" else "Display Over Apps Required",
                                 style = MaterialTheme.typography.titleSmall,
                                 color = CharcoalDeep
                             )
                             Text(
-                                text = "Needed to detect distracting app opens.",
+                                text = "Needed to detect and pause distracting apps. Nothing on your screen is read.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = CharcoalMuted
                             )
                         }
                         Button(
-                            onClick = { PermissionManager.openAccessibilitySettings(context) },
+                            onClick = {
+                                if (!uiState.isUsageStatsGranted) PermissionManager.openUsageStatsSettings(context)
+                                else PermissionManager.openOverlaySettings(context)
+                            },
                             shape = CircleShape,
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = TerracottaClay, contentColor = Color.White)
