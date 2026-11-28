@@ -55,8 +55,8 @@ class LockoutActivity : ComponentActivity() {
                     onReturnHome = { goToHomeScreen() },
                     onEmergencyUnlock = {
                         // Grant 5 minutes temporary grace for this app
-                        AppBlockingAccessibilityService.temporaryAllowedPackage = packageName
-                        AppBlockingAccessibilityService.temporaryAllowedUntil = System.currentTimeMillis() + 5 * 60 * 1000
+                        AppBlockerService.temporaryAllowedPackage = packageName
+                        AppBlockerService.temporaryAllowedUntil = System.currentTimeMillis() + 5 * 60 * 1000
                         finish()
                     }
                 )
