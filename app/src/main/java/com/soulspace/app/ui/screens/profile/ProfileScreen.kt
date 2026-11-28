@@ -115,9 +115,9 @@ fun ProfileScreen(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     PermissionRow(
-                        title = "App Blocking (Accessibility)",
+                        title = "App Blocking (Display Over Apps)",
                         isGranted = uiState.isAccessibilityGranted,
-                        onFix = { PermissionManager.openAccessibilitySettings(context) }
+                        onFix = { PermissionManager.openOverlaySettings(context) }
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     PermissionRow(

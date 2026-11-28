@@ -42,11 +42,11 @@ fun SleepScreen(
     val context = LocalContext.current
 
     // Re-check accessibility when coming back from the system settings screen
-    var accessibilityOn by remember { mutableStateOf(PermissionManager.isAccessibilityServiceEnabled(context)) }
+    var accessibilityOn by remember { mutableStateOf((PermissionManager.isUsageStatsPermissionGranted(context) && PermissionManager.isOverlayPermissionGranted(context))) }
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) accessibilityOn = PermissionManager.isAccessibilityServiceEnabled(context)
+            if (event == Lifecycle.Event.ON_RESUME) accessibilityOn = (PermissionManager.isUsageStatsPermissionGranted(context) && PermissionManager.isOverlayPermissionGranted(context))
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
@@ -190,11 +190,14 @@ fun SleepScreen(
                         if (running && !accessibilityOn) {
                             Spacer(modifier = Modifier.height(12.dp))
                             Text(
-                                text = "Accessibility is off, so apps can't be blocked yet.",
+                                text = "Usage Access or Display Over Apps is off, so apps can't be blocked yet.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TerracottaClay
                             )
-                            TextButton(onClick = { PermissionManager.openAccessibilitySettings(context) }) {
+                            TextButton(onClick = {
+                                if (!PermissionManager.isUsageStatsPermissionGranted(context)) PermissionManager.openUsageStatsSettings(context)
+                                else PermissionManager.openOverlaySettings(context)
+                            }) {
                                 Text("Turn on", color = TerracottaClay, fontWeight = FontWeight.SemiBold)
                             }
                         }

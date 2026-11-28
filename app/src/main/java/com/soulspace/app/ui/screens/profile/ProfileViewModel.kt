@@ -43,7 +43,7 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
         val app = getApplication<Application>()
         _uiState.update {
             it.copy(
-                isAccessibilityGranted = PermissionManager.isAccessibilityServiceEnabled(app),
+                isAccessibilityGranted = PermissionManager.isOverlayPermissionGranted(app),
                 isUsageStatsGranted = PermissionManager.isUsageStatsPermissionGranted(app)
             )
         }

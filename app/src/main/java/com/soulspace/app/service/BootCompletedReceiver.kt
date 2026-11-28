@@ -20,6 +20,7 @@ class BootCompletedReceiver : BroadcastReceiver() {
             val pendingResult = goAsync()
             CoroutineScope(Dispatchers.IO).launch {
                 try {
+                    AppBlockerService.start(context)
                     val db = SoulSpaceDatabase.getDatabase(context)
 
                     // Alarms are wiped by a reboot: restore the water reminder chain

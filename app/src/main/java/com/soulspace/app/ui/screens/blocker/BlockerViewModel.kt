@@ -54,7 +54,7 @@ class BlockerViewModel(application: Application) : AndroidViewModel(application)
         val app = getApplication<Application>()
         _uiState.update {
             it.copy(
-                isAccessibilityGranted = PermissionManager.isAccessibilityServiceEnabled(app),
+                isAccessibilityGranted = PermissionManager.isUsageStatsPermissionGranted(app) && PermissionManager.isOverlayPermissionGranted(app),
                 isUsageStatsGranted = PermissionManager.isUsageStatsPermissionGranted(app)
             )
         }
@@ -94,6 +94,7 @@ class BlockerViewModel(application: Application) : AndroidViewModel(application)
                 resolveInfos.mapNotNull { resolveInfo ->
                     val pkg = resolveInfo.activityInfo.packageName
                     if (pkg == getApplication<Application>().packageName) return@mapNotNull null
+                    if (com.soulspace.app.util.PaymentApps.isPaymentApp(pkg)) return@mapNotNull null
 
                     val label = resolveInfo.loadLabel(pm).toString()
                     val isBlocked = blockedFromDb[pkg]?.isBlocked ?: false
